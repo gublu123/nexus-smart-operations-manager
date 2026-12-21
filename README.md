@@ -1,44 +1,194 @@
 # NEXUS – Smart Operations Manager
 
-A MERN application for managing projects, tasks, equipment inventory and maintenance operations.
+<p align="center">
+  <strong>A MERN-based workspace for intelligent operations and resource management.</strong>
+</p>
 
-## Stack
-- MongoDB + Mongoose
-- Express.js + Node.js
-- React + Vite
-- JWT authentication, bcrypt password hashing
-- Vitest (frontend-ready) / Node test runner and Supertest (backend)
+<p align="center">
+  Manage tasks, equipment inventory and maintenance operations through one centralized workspace.
+</p>
+
+---
+
+## Application Screenshots
+
+### Dashboard
+![NEXUS Dashboard](screenshots/dashboard.png)
+
+### Task Management
+![Task Management](screenshots/tasks.png)
+
+### Inventory Management
+![Inventory Management](screenshots/inventory.png)
+
+### Maintenance Management
+![Maintenance Management](screenshots/maintenance.png)
+
+---
+
+## Key Features
+
+- **Authentication:** Secure user registration and login using JWT and bcrypt password hashing.
+- **Dashboard:** Overview of tasks, completed work, open tasks and inventory.
+- **Task Management:** Create, prioritize, track, update and delete tasks.
+- **Inventory Management:** Manage equipment, quantities and equipment conditions.
+- **Maintenance Management:** Report equipment issues, assign priorities and track maintenance status.
+- **User-specific Records:** Resource operations are protected and scoped to authenticated users.
+- **REST API:** Organized Express routes and controllers with validation and error handling.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, Vite |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| Validation | Express Validator |
+| Security | Helmet, CORS |
+| Testing | Node.js Test Runner, Supertest |
+| Version Control | Git, GitHub |
+
+## Project Structure
+
+```text
+nexus-smart-operations-manager/
+├── client/
+│   └── src/
+│       ├── services/
+│       ├── App.jsx
+│       ├── main.jsx
+│       └── styles.css
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── tests/
+│   ├── app.js
+│   └── server.js
+├── docs/
+├── screenshots/
+│   ├── dashboard.png
+│   ├── tasks.png
+│   ├── inventory.png
+│   └── maintenance.png
+├── .gitignore
+├── package.json
+└── README.md
+```
 
 ## Requirements
-Node.js 20+, npm, and a MongoDB connection (local MongoDB or MongoDB Atlas).
 
-## Setup
-1. Install dependencies: `npm run install:all`
-2. Copy `server/.env.example` to `server/.env` and set `MONGODB_URI` and a long random `JWT_SECRET`.
-3. Start both applications: `npm run dev`
-4. Frontend: http://localhost:5173
-5. API health: http://localhost:5000/api/health
+- Node.js 20 or later
+- npm
+- MongoDB Atlas account or local MongoDB instance
+- Git
 
-## Initial workflows
-Register an account, sign in, then create and manage tasks and inventory items. Records are scoped to the authenticated user.
+## Installation and Setup
 
-## API
-- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
-- `GET/POST /api/tasks`, `PATCH/DELETE /api/tasks/:id`
-- `GET/POST /api/inventory`, `PATCH/DELETE /api/inventory/:id`
-- `GET /api/dashboard/stats`
+### 1. Clone the repository
 
-All resource routes require `Authorization: Bearer <token>`.
+```bash
+git clone https://github.com/gublu123/nexus-smart-operations-manager.git
+cd nexus-smart-operations-manager
+```
 
-## Code0 development log
-Complete this section with genuine evidence from your own Code0 sessions:
-1. Project understanding: ask Code0 to explain the generated folder structure; independently verify the entry points and scripts.
-2. React components: use Code0 to help build/refactor a component; run it and inspect responsive behavior.
-3. API implementation: use Code0 to assist with an endpoint; verify request/response behavior with an API client.
-4. Database integration: use Code0 to review a Mongoose model; verify persisted documents in MongoDB.
-5. Debugging/testing: use Code0 to investigate a reproducible failure; rerun the relevant test and record the outcome.
+### 2. Install dependencies
 
-Do not claim any Code0 activity until you have actually performed and verified it.
+```bash
+npm run install:all
+```
 
-## Security and production notes
-This is a development starter. Before public production use, add rate limiting, email verification/password reset, audit logging, stricter role-based access, CSRF strategy if using cookies, centralized observability, backups, and deployment secrets. Never commit `.env`.
+### 3. Configure environment variables
+
+Create `server/.env` using `server/.env.example` as a reference.
+
+Configure the following variables:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_random_secret
+```
+
+Use your own MongoDB connection string and a strong random JWT secret.
+
+**Never commit your `.env` file to GitHub.**
+
+### 4. Start the application
+
+```bash
+npm run dev
+```
+
+### 5. Access the application
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend Health Check | http://localhost:5000/api/health |
+
+## API Documentation
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Authenticate a user |
+| GET | `/api/auth/me` | Retrieve authenticated user |
+
+### Tasks
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tasks` | Retrieve tasks |
+| POST | `/api/tasks` | Create a task |
+| PATCH | `/api/tasks/:id` | Update a task |
+| DELETE | `/api/tasks/:id` | Delete a task |
+
+### Inventory
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/inventory` | Retrieve inventory |
+| POST | `/api/inventory` | Add inventory item |
+| PATCH | `/api/inventory/:id` | Update inventory |
+| DELETE | `/api/inventory/:id` | Delete inventory item |
+
+### Maintenance
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/maintenance` | Retrieve maintenance records |
+| POST | `/api/maintenance` | Report an issue |
+| PATCH | `/api/maintenance/:id` | Update maintenance record |
+| DELETE | `/api/maintenance/:id` | Delete maintenance record |
+
+### Dashboard
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/dashboard/stats` | Retrieve dashboard statistics |
+
+Protected endpoints require a valid JWT bearer token:
+
+```http
+Authorization: Bearer <token>
+```
+
+## Testing
+
+The backend test suite uses Node.js's built-in test runner and Supertest.
+
+Run the test suite:
+
+```bash
+npm test --prefix server
+```
+
+### Verified Test Results
+
+<text>**
