@@ -192,3 +192,26 @@ npm test --prefix server
 ### Verified Test Results
 
 <text>**
+
+## CodeZero AI-Assisted Development
+
+CodeZero AI IDE was used during the development and review of NEXUS Smart Operations Manager.
+
+### Activities Performed
+
+1. **Project Architecture Analysis** – Reviewed the project's purpose, technology stack, folder structure, and application flow.
+   - Evidence: `screenshots/code0/code0-activity-1.png`
+
+2. **React Frontend Review** – Analysed component structure, state management, authentication, API integration, accessibility, and responsive design.
+   - Evidence: `screenshots/code0/activity-2-react-review.png`
+
+3. **React Frontend Improvement** – Improved sidebar active-state highlighting using React Router. Verified navigation across Overview, Tasks, Inventory, and Maintenance.
+   - Evidence: `screenshots/code0/activity-3-react-improvement.png`
+
+4. **MongoDB Integration Review** – Reviewed database configuration, Mongoose schemas, validation, ownership relationships, and indexing recommendations.
+   - Evidence: `screenshots/code0/activity-4-mongodb-review.png`
+
+5. **Backend API Review** – Reviewed Express routes, controllers, authentication middleware, CRUD operations, and API security recommendations.
+   - Evidence: `screenshots/code0/activity-5-api-review.png`
+
+CodeZero was used for project analysis, code review, and a targeted frontend improvement. The implemented change was manually verified, and backend tests and the frontend production build passed afterwards.
